@@ -1,5 +1,5 @@
-import { Product } from '../interfaces/Products.interface';
-import { ProductDB } from '../types/ProductDB.type';
+import { Product, ProductDetail } from '../interfaces/Products.interface';
+import { ProductDB, ProductDetailDB } from '../types/ProductDB.type';
 
 // ProductMapper.ts - Versión robusta para Expo
 export class ProductMapper {
@@ -29,5 +29,28 @@ export class ProductMapper {
     );
 
     return Object.values(grouped);
+  }
+
+  static detailFromDB(row: ProductDetailDB): ProductDetail {
+    const precio =
+      typeof row.precio === 'string' ? parseFloat(row.precio) : row.precio;
+
+    return {
+      id: row.id,
+      nombre: row.nombre,
+      descripcion: row.descripcion,
+      precio: Math.round(precio * 100) / 100,
+      stock: row.stock,
+      disponible: row.disponible,
+      idCategory: row.id_categoria,
+      categoriaNombre: row.categoria_nombre,
+      categoriaUrlImage: row.categoria_url_image,
+      idVendedor: row.id_vendedor,
+      vendedorNombre: row.vendedor_nombre,
+      vendedorEmail: row.vendedor_email,
+      imagenPrincipalUrl: row.imagen_principal_url,
+      imagenes: row.imagenes,
+      createdAt: row.createdat,
+    };
   }
 }

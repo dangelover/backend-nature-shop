@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import { PostgresService } from 'src/database/postgres.service';
-import { Product } from '../interfaces/Products.interface';
+import { PostgresService } from '../../../database/postgres.service';
+import { Product, ProductDetail } from '../interfaces/Products.interface';
 import { ProductMapper } from '../mappers/ProductMapper.mapper';
-import { ProductDB } from '../types/ProductDB.type';
+import { ProductDB, ProductDetailDB } from '../types/ProductDB.type';
 
 @Injectable()
 export class ProductRepository {
@@ -13,5 +13,14 @@ export class ProductRepository {
       [idCategoria],
     );
     return ProductMapper.fromDBArray(result);
+  }
+
+  async obtenerDetalleProducto(idProducto: number): Promise<ProductDetail | null> {
+    const result = await this.db.executeFunction<ProductDetailDB>(
+      'erp_get_detalle_producto',
+      [idProducto],
+    );
+
+    return result[0] ? ProductMapper.detailFromDB(result[0]) : null;
   }
 }
