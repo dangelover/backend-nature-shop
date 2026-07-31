@@ -6,6 +6,7 @@ import { UserLogin } from '../interfaces/user.interface';
 export class LoginRepository {
   constructor(private readonly db: PostgresService) {}
   async getUserByEmail(email: string) {
+    console.log({ email });
     const rows = await this.db.executeFunction<UserLogin>(
       'erp_get_usuario_por_email',
       [email],

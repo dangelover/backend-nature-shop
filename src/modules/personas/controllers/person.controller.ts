@@ -1,6 +1,6 @@
 import { Body, Controller, Get, Param, Post } from "@nestjs/common";
 import { PersonService } from "../services/Person.service";
-import { UpdatePersonDTO } from "../dto/UpdatePersonDTO";
+import { UpdatePersonDTO } from "../dto/updatePersonDTO";
 
 @Controller('person')
 export class PersonController {

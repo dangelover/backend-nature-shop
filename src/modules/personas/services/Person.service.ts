@@ -1,6 +1,6 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PersonRepository } from '../repositories/person.repository';
-import { UpdatePersonDTO } from '../dto/UpdatePersonDTO';
+import { UpdatePersonDTO } from '../dto/updatePersonDTO';
 import { UpdatePersonParams } from '../interfaces/UpdatePerson.interface';
 
 @Injectable()
